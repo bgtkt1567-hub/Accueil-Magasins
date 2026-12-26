@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accès aux magasins</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Arial,sans-serif;
+  background:#121820;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+.container{
+  width:100%;
+  max-width:440px;
+  text-align:center;
+}
+h1{font-size:28px;margin-bottom:8px}
+.subtitle{color:#aeb8c5;margin-bottom:30px}
+.store{
+  width:100%;
+  padding:25px 15px;
+  border:0;
+  border-radius:16px;
+  color:white;
+  font-size:21px;
+  font-weight:bold;
+  margin-bottom:16px;
+  cursor:pointer;
+  box-shadow:0 5px 15px #0005;
+  transition:transform .15s;
+}
+.store:active{transform:scale(.97)}
+.blue{background:#1976d2}
+.green{background:#249653}
+.orange{background:#e78322}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000b;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+.modal-box{
+  background:#202a36;
+  padding:28px 22px;
+  border-radius:18px;
+  width:100%;
+  max-width:360px;
+}
+.modal-box h2{margin-top:0}
+input{
+  width:100%;
+  padding:15px;
+  border-radius:10px;
+  border:1px solid #536171;
+  background:#111923;
+  color:white;
+  font-size:22px;
+  text-align:center;
+  margin:15px 0;
+}
+.enter{
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:10px;
+  background:#248bce;
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+}
+.cancel{
+  margin-top:12px;
+  background:none;
+  border:0;
+  color:#b9c3cf;
+  font-size:15px;
+  padding:10px;
+}
+.error{color:#ff7777;min-height:20px}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <h1>Bienvenue</h1>
+  <div class="subtitle">Sélectionnez votre magasin</div>
+
+  <button class="store blue" onclick="openStore('marche')">
+    🔵 Marché Gare
+  </button>
+
+  <button class="store green" onclick="openStore('robertsau')">
+    🟢 Robertsau
+  </button>
+
+  <button class="store orange" onclick="openStore('haguenau')">
+    🟠 Haguenau
+  </button>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h2 id="storeTitle">Accès magasin</h2>
+    <p>Entrez votre code d'accès :</p>
+    <input id="code" type="password"
+      inputmode="numeric" placeholder="Code d'accès"
+      autocomplete="off">
+    <div class="error" id="error"></div>
+    <button class="enter" onclick="validateCode()">Valider</button>
+    <button class="cancel" onclick="closeModal()">Annuler</button>
+  </div>
+</div>
+
+<script>
+const stores = {
+  marche: {
+    name: "Marché Gare",
+    code: "41",
+    url: "https://bgtkt1567-hub.github.io/numeros/?v=20261231"
+  },
+  robertsau: {
+    name: "Robertsau",
+    code: "48",
+    url: "https://bgtkt1567-hub.github.io/Robertsau/?v=20261227"
+  },
+  haguenau: {
+    name: "Haguenau",
+    code: "147",
+    url: "https://bgtkt1567-hub.github.io/Haguenau/?v=20261229"
+  }
+};
+
+let selectedStore = null;
+
+function openStore(store){
+  selectedStore = stores[store];
+  document.getElementById("storeTitle").textContent =
+    selectedStore.name;
+  document.getElementById("code").value = "";
+  document.getElementById("error").textContent = "";
+  document.getElementById("modal").style.display = "flex";
+  setTimeout(()=>document.getElementById("code").focus(),100);
+}
+
+function closeModal(){
+  document.getElementById("modal").style.display = "none";
+}
+
+function validateCode(){
+  const code = document.getElementById("code").value.trim();
+
+  if(code === selectedStore.code){
+    window.location.href = selectedStore.url;
+  }else{
+    document.getElementById("error").textContent =
+      "Code incorrect. Réessayez.";
+    document.getElementById("code").value = "";
+  }
+}
+
+document.getElementById("code").addEventListener("keydown",e=>{
+  if(e.key === "Enter") validateCode();
+});
+</script>
+</body>
+</html>
